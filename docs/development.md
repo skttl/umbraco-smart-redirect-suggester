@@ -103,4 +103,4 @@ If neither supported searcher is available, the service still returns URL data a
 - The package currently tries `UmbAI_Search` first and then falls back to `Umb_Content`.
 - The route cache uses an in-memory cache with a short sliding TTL.
 - The hand-written TypeScript DTOs mirror the server-side C# models.
-- The package Swagger document is configured in `SmartRedirectSuggesterApiComposer`.
+- The package OpenAPI document at /umbraco/openapi/smartredirectsuggester.json is configured in `SmartRedirectSuggesterApiComposer`.

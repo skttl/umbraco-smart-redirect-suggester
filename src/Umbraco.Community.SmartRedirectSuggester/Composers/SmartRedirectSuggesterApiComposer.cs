@@ -1,7 +1,5 @@
-using Microsoft.Extensions.Options;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.OpenApi;
-using Swashbuckle.AspNetCore.SwaggerGen;
+using Umbraco.Cms.Api.Common.OpenApi;
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Cms.Api.Management.OpenApi;
@@ -14,28 +12,11 @@ namespace Umbraco.Community.SmartRedirectSuggester.Composers
         public void Compose(IUmbracoBuilder builder)
         {
             builder.Services.AddSingleton<ISmartRedirectSuggesterService, SmartRedirectSuggesterService>();
-            builder.Services.ConfigureOptions<SmartRedirectSuggesterApiSwaggerGenOptions>();
-        }
-    }
-
-    public class SmartRedirectSuggesterApiSwaggerGenOptions : IConfigureOptions<SwaggerGenOptions>
-    {
-        public void Configure(SwaggerGenOptions options)
-        {
-            options.SwaggerDoc(
+            builder.AddBackOfficeOpenApiDocument(
                 Constants.ApiName,
-                new OpenApiInfo
-                {
-                    Title = "Smart Redirect Suggester Backoffice API",
-                    Version = "1.0",
-                });
-
-            options.OperationFilter<SmartRedirectSuggesterOperationSecurityFilter>();
+                document => document
+                    .WithTitle("Smart Redirect Suggester Backoffice API")
+                    .ConfigureOpenApiOptions(options => options.AddBackofficeSecurityRequirements()));
         }
-    }
-
-    public class SmartRedirectSuggesterOperationSecurityFilter : BackOfficeSecurityRequirementsOperationFilterBase
-    {
-        protected override string ApiName => Constants.ApiName;
     }
 }

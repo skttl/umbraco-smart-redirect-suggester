@@ -7,11 +7,11 @@
 
   <ItemGroup>
     <!-- Umbraco API packages - Used by extension templates -->
-    <PackageVersion Include="Umbraco.Cms.Api.Common" Version="18.0.0" />
-    <PackageVersion Include="Umbraco.Cms.Api.Management" Version="18.0.0" />
-    <PackageVersion Include="Umbraco.Cms.Web.Common" Version="18.0.0" />
-    <PackageVersion Include="Umbraco.Cms.Web.Website" Version="18.0.0" />
+    <PackageVersion Include="Umbraco.Cms.Api.Common" Version="19.0.0" />
+    <PackageVersion Include="Umbraco.Cms.Api.Management" Version="19.0.0" />
+    <PackageVersion Include="Umbraco.Cms.Web.Common" Version="19.0.0" />
+    <PackageVersion Include="Umbraco.Cms.Web.Website" Version="19.0.0" />
     <!-- Umbraco Search abstractions (beta). Used to resolve the AI vector searcher provided by Umbraco.AI.Search. -->
-    <PackageVersion Include="Umbraco.Cms.Search.Core" Version="18.0.0" />
+    <PackageVersion Include="Umbraco.Cms.Search.Core" Version="19.0.0" />
   </ItemGroup>
 </Project>

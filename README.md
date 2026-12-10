@@ -34,19 +34,13 @@ It captures the URLs of the pages being trashed, queries the best available publ
 
 ## Requirements
 
-- .NET 10 SDK
-- Node.js 20.17.0 or newer
-- An Umbraco 17-compatible environment for local testing
+- .NET 11 SDK
+- Node.js 24.13 or newer
+- Umbraco CMS 19 for local testing
 
 ## Package dependencies for consumers
 
-When installing Smart Redirect Suggester in your own Umbraco site, you also need to install the search packages used to produce redirect suggestions.
-
-Required:
-
-```bash
-dotnet add package Umbraco.Cms.Search
-```
+Umbraco 19 includes published-content search for fallback suggestions.
 
 Optional, for AI-powered suggestions:
 
@@ -54,7 +48,7 @@ Optional, for AI-powered suggestions:
 dotnet add package Umbraco.AI.Search
 ```
 
-`Umbraco.Cms.Search` provides the published-content search integration used for fallback suggestions. `Umbraco.AI.Search` is optional and enables the preferred `UmbAI_Search` searcher when installed and configured.
+The optional AI Search package enables the preferred searcher when installed and configured.
 
 ## Running the package locally
 

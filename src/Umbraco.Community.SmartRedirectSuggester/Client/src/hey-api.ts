@@ -10,7 +10,7 @@ import { umbHttpClient } from '@umbraco-cms/backoffice/http-client';
  *
  * @see https://heyapi.dev/openapi-ts/clients/fetch#configuration
  */
-export const createClientConfig: CreateClientConfig = (config) => ({
-	...config,
-	...umbHttpClient.getConfig(),
-});
+export const createClientConfig: CreateClientConfig = (config) => {
+	const { baseUrl, credentials, auth, headers, fetch } = umbHttpClient.getConfig();
+	return { ...config, baseUrl, credentials, auth, headers, fetch };
+};

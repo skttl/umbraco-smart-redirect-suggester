@@ -22,12 +22,12 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: src/Umbraco.Community.SmartRedirectSuggester/Client/package-lock.json
 
@@ -66,7 +66,7 @@ jobs:
 
               if ($value -is [string] -and $property.Name -in @('js', 'css')) {
                 $separator = if ($value.Contains('?')) { '&' } else { '?' }
-                $property.Value = "$value$separatorpackageversion=$packageVersion"
+                $property.Value = "$value${separator}packageversion=$packageVersion"
                 continue
               }
 
@@ -75,7 +75,7 @@ jobs:
                 foreach ($item in $value) {
                   if ($item -is [string] -and $property.Name -in @('js', 'css')) {
                     $separator = if ($item.Contains('?')) { '&' } else { '?' }
-                    $updatedValues += "$item$separatorpackageversion=$packageVersion"
+                    $updatedValues += "$item${separator}packageversion=$packageVersion"
                   } else {
                     Add-PackageVersionToManifestFiles -Node $item
                     $updatedValues += $item

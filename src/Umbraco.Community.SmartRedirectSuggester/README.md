@@ -37,7 +37,7 @@ Before trashing, the package captures the current URLs for the selected document
 
 ## Installation
 
-Install the package into an Umbraco 17+ site:
+Install the package into an Umbraco 19 site:
 
 ```bash
 dotnet add package Umbraco.Community.SmartRedirectSuggester

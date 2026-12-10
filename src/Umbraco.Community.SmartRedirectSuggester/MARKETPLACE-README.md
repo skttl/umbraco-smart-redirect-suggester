@@ -33,7 +33,7 @@ Before trashing, the package captures the current URLs for the selected document
 
 ## Installation
 
-Install the package into an Umbraco 17+ site:
+Install the package into an Umbraco 19 site:
 
 ```bash
 dotnet add package Umbraco.Community.SmartRedirectSuggester
@@ -41,13 +41,7 @@ dotnet add package Umbraco.Community.SmartRedirectSuggester
 
 The package composer is discovered automatically by Umbraco.
 
-### Required search packages
-
-Install `Umbraco.Cms.Search` in the host site to enable published-content search used for redirect suggestions:
-
-```bash
-dotnet add package Umbraco.Cms.Search
-```
+Umbraco 19 includes published-content search for fallback suggestions.
 
 Optionally install `Umbraco.AI.Search` if you want AI-powered suggestions:
 
@@ -55,7 +49,7 @@ Optionally install `Umbraco.AI.Search` if you want AI-powered suggestions:
 dotnet add package Umbraco.AI.Search
 ```
 
-`Umbraco.Cms.Search` is the required search foundation. `Umbraco.AI.Search` is optional and enables the preferred `UmbAI_Search` searcher when installed and configured.
+The optional AI Search package enables the preferred searcher when installed and configured.
 
 ## AI suggestions
 

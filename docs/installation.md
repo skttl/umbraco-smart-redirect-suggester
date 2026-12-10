@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Umbraco 17+
+- Umbraco 19
 
 ## Install the package
 
@@ -12,11 +12,7 @@ Add the package to your Umbraco site:
 dotnet add package Umbraco.Community.SmartRedirectSuggester
 ```
 
-Install the required published-content search package:
-
-```bash
-dotnet add package Umbraco.Cms.Search
-```
+Umbraco 19 includes published-content search for fallback suggestions.
 
 Optionally install AI-powered search support:
 
@@ -24,7 +20,7 @@ Optionally install AI-powered search support:
 dotnet add package Umbraco.AI.Search
 ```
 
-`Umbraco.Cms.Search` is required for the search-based suggestion flow. `Umbraco.AI.Search` is optional and enables the preferred `UmbAI_Search` searcher when installed and configured.
+The optional AI Search package enables the preferred searcher when installed and configured.
 
 ## Register the package
 

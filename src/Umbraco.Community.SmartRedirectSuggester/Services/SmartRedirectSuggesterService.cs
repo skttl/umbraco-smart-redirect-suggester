@@ -10,7 +10,8 @@ using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.PublishedCache;
 using Umbraco.Cms.Core.Routing;
 using Umbraco.Cms.Core.Services;
-using Umbraco.Cms.Search.Core.Services;
+using Umbraco.Cms.Core.Search;
+using Umbraco.Cms.Core.Search.Querying;
 using Umbraco.Extensions;
 
 namespace Umbraco.Community.SmartRedirectSuggester.Services;
@@ -28,8 +29,8 @@ public sealed class SmartRedirectSuggesterService : ISmartRedirectSuggesterServi
     // users install that package separately to make the searcher available.
     private const string AiSearchIndexAlias = "UmbAI_Search";
 
-    // Default published content index used by the Umbraco Search package.
-    private const string ContentSearchIndexAlias = "Umb_Content";
+    // Default published-content index provided by Umbraco.
+    private const string ContentSearchIndexAlias = Umbraco.Cms.Core.Constants.Search.IndexAliases.PublishedContent;
 
     // How many results to fetch from the AI searcher before filtering out the trashed set.
     private const int CandidateFetchTopK = 25;
@@ -60,10 +61,6 @@ public sealed class SmartRedirectSuggesterService : ISmartRedirectSuggesterServi
     private const string RouteCacheKeyPrefix = "SmartRedirectSuggester.Routes:";
     private static readonly TimeSpan _routeCacheTtl = TimeSpan.FromMinutes(10);
 
-    // ISearcherResolver lives in Umbraco.Cms.Search.Core, but no implementation is registered
-    // unless the host also installs a search provider package (Umbraco.AI.Search, Umbraco.Cms.Search.Examine, etc.).
-    // We resolve it lazily via IServiceProvider so this service constructs even on hosts without one,
-    // and we degrade gracefully to "no AI suggestions" instead of crashing app startup.
     public SmartRedirectSuggesterService(
         IContentService contentService,
         ILanguageService languageService,
@@ -201,8 +198,10 @@ public sealed class SmartRedirectSuggesterService : ISmartRedirectSuggesterServi
             {
                 try
                 {
-                    _redirectUrlService.Register(route, entry.TargetDocumentKey.Value, culture);
-                    created++;
+                    if (_redirectUrlService.RegisterWithStatus(route, entry.TargetDocumentKey.Value, culture).Success)
+                    {
+                        created++;
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -412,7 +411,7 @@ public sealed class SmartRedirectSuggesterService : ISmartRedirectSuggesterServi
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            Umbraco.Cms.Search.Core.Models.Searching.SearchResult searchResult;
+            SearchResult searchResult;
             try
             {
                 searchResult = await searcher.SearchAsync(
@@ -420,7 +419,8 @@ public sealed class SmartRedirectSuggesterService : ISmartRedirectSuggesterServi
                     query: query,
                     culture: culture,
                     skip: 0,
-                    take: CandidateFetchTopK);
+                    take: CandidateFetchTopK,
+                    cancellationToken: cancellationToken);
             }
             catch (Exception ex)
             {
@@ -428,7 +428,7 @@ public sealed class SmartRedirectSuggesterService : ISmartRedirectSuggesterServi
                 return Array.Empty<RedirectCandidate>();
             }
 
-            foreach (Umbraco.Cms.Search.Core.Models.Searching.Document doc in searchResult.Documents)
+            foreach (Document doc in searchResult.Documents)
             {
                 if (doc.ObjectType != UmbracoObjectTypes.Document)
                 {
